@@ -1,50 +1,33 @@
-# BC | Angular Portfolio App
+# ARC · portfolio
 
-This is my personal portfolio website built with Angular, Typescript, HTML5, CSS3, Bootstrap, Ngx-Bootstrap, DevIcons and Angular Material. It's currently deployed on the web: [https://angular-portfolio-app-omega.vercel.app/](https://angular-portfolio-app-omega.vercel.app/)
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.7.
+My personal portfolio, rebuilt as an engineer's workstation: tmux-style sessions, a command palette, vim keys, fifteen colour schemes and a live MoldUDP64 packet-stream demo.
 
-## Author
+Live: [https://angular-portfolio-app-omega.vercel.app/](https://angular-portfolio-app-omega.vercel.app/)
 
-## The Project
+## Run it
 
-This portfolio is a **dynamic and responsive web application** built using **Angular**, showcasing my skills and projects as a software developer. The design and development of this portfolio aimed to provide a seamless user experience across different devices while highlighting various aspects of my professional journey.
+```bash
+npm install
+npm start          # http://localhost:4200
+npm run build      # production build in dist/
+```
 
-The potfolio has sections of home, about, education, portfolio projects and contact information. Key features are its dynamic content, the responsive design and modern aesthetics.
+## Getting around
 
-## Technologies Used
+| Key | Does |
+| --- | --- |
+| `ctrl/⌘ + k` or `:` | command palette (`help` lists every command) |
+| `1`–`7` | switch session: home, projects, work, cp, about, contact, resume |
+| `j` / `k`, `↵` | move through projects, open the inspector |
+| `/` | filter projects |
+| `gg` / `G` | top / bottom |
+| `t` | cycle colour scheme (or pick one from the ◐ menu) |
 
-- AngularCLI
-- Angular
-- Angular Materials
-- Typescript
-- HTML5
-- CSS3
-- Bootstrap
-- Ngx-Bootstrap
-- Dev Icons
-- Vercel
-- Vite
+## Where things live
 
-## Development server
+- `src/app/data.ts`: every word the site says about me. Edit content here, not in templates.
+- `src/app/commands.ts`: the command palette's commands.
+- `src/app/pages/`: one standalone component per session, plus `mold-stream.component.ts` for the packet demo.
+- `src/styles.css`: design tokens and the fifteen colour schemes.
 
-You can run this project locally too.
-
-Clone this repo.
-
-Run `ng serve` for a dev server.
-
-Navigate to `http://localhost:4200/`.
-
-The application will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Built with Angular 17 (standalone components, signals), no UI libraries. `vercel.json` rewrites deep links to `index.html`.

@@ -1,17 +1,27 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './home/home.component';
-import { AboutComponent } from './about/about.component';
-import { SkillsComponent } from './skills/skills.component';
-import { PortfolioComponent } from './portfolio/portfolio.component';
-import { ContactComponent } from './contact/contact.component';
-import { NotfoundComponent } from './notfound/notfound.component';
+import { HomeComponent } from './pages/home.component';
+import { AboutComponent } from './pages/about.component';
+import { WorkComponent } from './pages/work.component';
+import { ProjectsComponent } from './pages/projects.component';
+import { CpComponent } from './pages/cp.component';
+import { ContactComponent } from './pages/contact.component';
+import { NotFoundComponent } from './pages/notfound.component';
+import { ResumeComponent } from './pages/resume.component';
+
+const t = (s: string) => `${s} · Aditya Roy Chowdhury`;
 
 export const routes: Routes = [
-    { path: 'home', component: HomeComponent },
-    { path: 'about', component: AboutComponent },
-    { path: 'skills', component: SkillsComponent },
-    { path: 'portfolio', component: PortfolioComponent },
-    { path: 'contact', component: ContactComponent },
-    { path: '', component: HomeComponent},
-    { path: '**', component: NotfoundComponent }
+  { path: '', component: HomeComponent, title: 'Aditya Roy Chowdhury · systems & C++' },
+  { path: 'about', component: AboutComponent, title: t('about') },
+  { path: 'work', component: WorkComponent, title: t('work') },
+  { path: 'projects', component: ProjectsComponent, title: t('projects') },
+  { path: 'cp', component: CpComponent, title: t('competitive programming') },
+  { path: 'contact', component: ContactComponent, title: t('contact') },
+  { path: 'resume', component: ResumeComponent, title: t('resume') },
+  { path: 'cv', redirectTo: 'resume' },
+  // old URLs from the previous site
+  { path: 'home', redirectTo: '' },
+  { path: 'skills', redirectTo: 'work' },
+  { path: 'portfolio', redirectTo: 'projects' },
+  { path: '**', component: NotFoundComponent, title: t('404') },
 ];
