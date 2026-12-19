@@ -2,7 +2,7 @@
 
 My personal portfolio, rebuilt as an engineer's workstation: tmux-style sessions, a command palette, vim keys, fifteen colour schemes and a live MoldUDP64 packet-stream demo.
 
-Live: [https://angular-portfolio-app-omega.vercel.app/](https://angular-portfolio-app-omega.vercel.app/)
+Live: [https://angular-portfolio-dusky.vercel.app/](https://angular-portfolio-dusky.vercel.app/)
 
 ## Run it
 
